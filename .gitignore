@@ -1,0 +1,112 @@
+# ================================
+# 환경 변수 / 시크릿
+# ================================
+.env
+.env.local
+.env.*.local
+# .env.example은 커밋 대상
+
+# Firebase 서비스 계정 키
+**/firebase-adminsdk*.json
+**/serviceAccountKey.json
+**/google-services.json
+**/GoogleService-Info.plist
+
+# 키스토어
+*.keystore
+*.jks
+*.p12
+*.key
+
+# ================================
+# Node.js
+# ================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn
+
+# ================================
+# Flutter / Dart
+# ================================
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+mobile/.packages
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/Flutter.podspec
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/app.framework
+mobile/ios/Flutter/engine/
+mobile/ios/Flutter/.last_build_id
+mobile/ios/ServiceDefinitions.json
+mobile/ios/Runner/GeneratedPluginRegistrant.*
+mobile/android/.gradle/
+mobile/android/app/build/
+mobile/android/build/
+mobile/android/local.properties
+mobile/android/key.properties
+
+# ================================
+# 빌드 결과물
+# ================================
+dist/
+build/
+*.tgz
+
+# ================================
+# IDE
+# ================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.iml
+*.ipr
+*.iws
+
+# ================================
+# OS
+# ================================
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ================================
+# 로그
+# ================================
+logs/
+*.log
+
+# ================================
+# Claude Code / MCP (로컬 설정)
+# ================================
+.claude/
+.mcp.json
+
+# ================================
+# 프로젝트 외 파일
+# ================================
+sources/
+Exchange/
+*.png
+!mobile/web/**/*.png
+!mobile/ios/Runner/Assets.xcassets/**/*.png
+!mobile/android/app/src/main/res/**/*.png
+!admin/public/**/*.png
+!mobile/assets/**/*.png
+
+# 한글 문서 (개인 메모)
+[부동산_AI_투자분석_*].md
+IMPLEMENTATION_REPORT.md
+PROJECT_ARCHITECTURE.md
+QUICKSTART.md

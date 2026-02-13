@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: buja-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - buja-mongo-data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh --quiet
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  backend:
+    build: ./backend
+    container_name: buja-backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./backend/.env
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/buja
+      - NODE_ENV=production
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  admin:
+    build: ./admin
+    container_name: buja-admin
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  # MongoDB 자동 백업 (매일 03:00)
+  mongo-backup:
+    image: mongo:7
+    container_name: buja-mongo-backup
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      - buja-backups:/backups
+    entrypoint: >
+      bash -c "while true; do
+        echo \"[$$(/bin/date)] 백업 시작\";
+        mongodump --uri=mongodb://mongodb:27017/buja --out=/backups/buja_$$(/bin/date +%Y%m%d) --gzip;
+        find /backups -maxdepth 1 -type d -mtime +30 -exec rm -rf {} +;
+        echo \"[$$(/bin/date)] 백업 완료, 24시간 대기\";
+        sleep 86400;
+      done"
+    restart: unless-stopped
+
+volumes:
+  buja-mongo-data:
+  buja-backups:
